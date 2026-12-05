@@ -23,7 +23,6 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-latest]
-        ocaml-compiler: [5.4.x]
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -32,16 +31,16 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Allow unprivileged user namespaces (fixes opam/bwrap sandbox on ubuntu-24.04)
-        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-
-      - name: Set up OCaml
-        uses: ocaml/setup-ocaml@v3
+      - name: Setup Gleam
+        uses: erlef/setup-beam@v1
         with:
-          ocaml-compiler: ${{ matrix.ocaml-compiler }}
+          otp-version: "29"
+          gleam-version: "1.19.2"
+          rebar3-version: "3"
+          elixir-version: "1"
 
-      - name: Install dependencies
-        run: opam install . --deps-only --with-test
+      - name: Download dependencies
+        run: gleam deps download
 
       - name: Build static HTML
         run: ./scripts/run.sh

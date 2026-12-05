@@ -1,6 +1,6 @@
 #!/bin/bash
 
-./scripts/build.sh
-./app.exe
+gleam export escript
+./website_compiler
 cp pages/index.html generated/
 cp -r static generated/

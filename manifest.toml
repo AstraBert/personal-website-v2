@@ -1,0 +1,24 @@
+# Do not manually edit this file, it is managed by Gleam.
+#
+# This file locks the dependency versions used, to make your build
+# deterministic and to prevent unexpected versions from being included
+# in your application.
+#
+# You should check this file into your source control repository.
+
+packages = [
+  { name = "erlmark", version = "0.2.0", build_tools = ["rebar3"], requirements = [], otp_app = "erlmark", source = "hex", outer_checksum = "5B1FF6FCED7C4211B9B9296DAE6927A7C042B43A322578C6CD39C46DA04A27FA" },
+  { name = "erlmark_gleam", version = "0.2.0", build_tools = ["gleam"], requirements = ["erlmark", "gleam_stdlib"], otp_app = "erlmark_gleam", source = "hex", outer_checksum = "6ABDC62B59C5A61AE760A2A88DAE1515003FCB608C51A21080E7D910F330F1E1" },
+  { name = "filepath", version = "1.1.2", build_tools = ["gleam"], requirements = ["gleam_stdlib"], otp_app = "filepath", source = "hex", outer_checksum = "B06A9AF0BF10E51401D64B98E4B627F1D2E48C154967DA7AF4D0914780A6D40A" },
+  { name = "gleam_regexp", version = "1.1.1", build_tools = ["gleam"], requirements = ["gleam_stdlib"], otp_app = "gleam_regexp", source = "hex", outer_checksum = "9C215C6CA84A5B35BB934A9B61A9A306EC743153BE2B0425A0D032E477B062A9" },
+  { name = "gleam_stdlib", version = "1.3.0", build_tools = ["gleam"], requirements = [], otp_app = "gleam_stdlib", source = "hex", outer_checksum = "2FE31576493850C4C865F816FA11E6821326FCEB2AB26E59630E5B07BD3AB5B0" },
+  { name = "gleeunit", version = "1.11.0", build_tools = ["gleam"], requirements = ["gleam_stdlib"], otp_app = "gleeunit", source = "hex", outer_checksum = "EC31ABA74256AEA531EDF8169931D775BBB384FED0A8A1BDC4DD9354E3E21826" },
+  { name = "simplifile", version = "2.7.0", build_tools = ["gleam"], requirements = ["filepath", "gleam_stdlib"], otp_app = "simplifile", source = "hex", outer_checksum = "A2727627B063E87351934C7F7F008F2D1FDB16F6DE0B8C79F9E46459CFC9C164" },
+]
+
+[requirements]
+erlmark_gleam = { version = ">= 0.2.0 and < 1.0.0" }
+gleam_regexp = { version = ">= 1.1.1 and < 2.0.0" }
+gleam_stdlib = { version = ">= 1.0.0 and < 2.0.0" }
+gleeunit = { version = ">= 1.0.0 and < 2.0.0" }
+simplifile = { version = ">= 2.7.0 and < 3.0.0" }

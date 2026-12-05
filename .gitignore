@@ -1,3 +1,4 @@
-app.exe
+generated*/
 _build/
-generated/
+build/
+website_compiler
